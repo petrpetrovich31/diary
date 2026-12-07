@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
+use JetBrains\PhpStorm\NoReturn;
 use PetrPetrovich\Telegram\Services\TelegramService;
 
 class VersionCheckerCommand extends Command
@@ -13,12 +14,12 @@ class VersionCheckerCommand extends Command
 
     protected $description = 'Sync versions';
 
-    private $filePath = 'public/versions.txt';
+    private string $filePath = 'public/versions.txt';
 
     /**
      * @throws GuzzleException
      */
-    public function handle()
+    #[NoReturn] public function handle()
     {
         if (file_exists($this->filePath)) {
             $versions = file_get_contents($this->filePath);
@@ -61,8 +62,8 @@ class VersionCheckerCommand extends Command
             $this->info('Redis: ' . $version);
         }
 
-        $response = Http::get('https://endoflife.date/api/nginx.json');
-        $version = $response->json()[0]['latest'] ?? null;
+        $response = Http::get('https://endoflife.date/api/nginx/1.30.json');
+        $version = $response->json()['latest'] ?? null;
 
         if ($version !== null && (!isset($versions['nginx']) || $versions['nginx'] !== $version)) {
             $versions['nginx'] = $version;
