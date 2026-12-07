@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Console\Commands\VersionCheckerCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use App\Console\Commands\BirthdaysCommand;
@@ -19,6 +20,7 @@ class Kernel extends ConsoleKernel
         BirthdaysCommand::class,
         DiaryCommand::class,
         OviScoresCommand::class,
+        VersionCheckerCommand::class,
     ];
 
     /**
@@ -35,6 +37,8 @@ class Kernel extends ConsoleKernel
             ->dailyAt('10:00');
         $schedule->command('diary:send')
             ->dailyAt('10:30');
+        $schedule->command('versions:sync')
+            ->dailyAt('08:10');
     }
 
     /**
